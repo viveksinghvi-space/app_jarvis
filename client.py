@@ -1,7 +1,11 @@
 from openai import OpenAI
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
 
 client = OpenAI(
-    api_key= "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"
+    api_key=os.getenv("api_key")
 )
 
 completion =  client.chat.completions.create(
