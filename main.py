@@ -4,10 +4,11 @@ import pyttsx3 # For text to speech
 import musicLibrary
 import requests
 from openai import OpenAI
+import os
 
 recognizer = sr.Recognizer() # recognizer object to help program take and recognize whatever we speak.
 engine = pyttsx3.init()
-newsapi = "66de5cda533149d38d1cb62e6a0456b6"
+newsapi = os.getenv("newsapi")
 
 def speak(text):
     engine.say(text)
@@ -15,8 +16,8 @@ def speak(text):
 
 def aiProcess(command):
     client = OpenAI(
-    api_key= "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")
-
+    api_key=os.getenv("api_key")
+)
 
     completion =  client.chat.completions.create(
         model= "gpt-4",
